@@ -6,8 +6,8 @@
 <title>Wandfall</title>
 <link rel="icon" href="data:,">
 <style>html,body{background:#0b0e16}body.loading>:not(#loader){visibility:hidden}#loader{z-index:10;color:#f0e6d2;text-align:center;background:radial-gradient(circle at 50% 46%,#1b2030,#0b0e16 60%);place-content:center;justify-items:center;font-family:Iowan Old Style,Palatino,Palatino Linotype,Book Antiqua,Georgia,serif;transition:opacity .7s,visibility .7s;display:grid;position:fixed;inset:0}body:not(.loading) #loader{opacity:0;visibility:hidden;pointer-events:none}#loader strong{font-size:clamp(48px,7vw,92px);font-weight:500;line-height:1.1}#loader i{background:#ffd58a;border-radius:50%;width:12px;height:12px;margin:30px 0 26px;animation:1.5s ease-in-out infinite alternate kindle;box-shadow:0 0 18px 5px #e2ab52,0 0 60px 18px #e2ab5259}#loader p{color:#b9ad98;max-width:30em;margin:0;padding:0 24px;font-size:18px;line-height:1.5}#loader.failed i{opacity:.25;animation:none}@keyframes kindle{0%{opacity:.45;transform:scale(.55)}to{opacity:1;transform:scale(1.25)}}@media (prefers-reduced-motion:reduce){#loader i{animation:none}}</style>
-  <script type="module" crossorigin src="./assets/index-DL22p3bY.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-Cf5ergjo.css">
+  <script type="module" crossorigin src="./assets/index-DzeD3JEQ.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-B1FT3w9G.css">
 </head>
 <body data-screen="title" class="loading">
 <div id="loader" role="status"><strong>Wandfall</strong><i></i><p id="loaderText">Lighting the lanterns</p></div>
@@ -28,6 +28,7 @@
 
 <section id="title" class="panel">
   <h1>Wandfall</h1>
+  <p class="by">A game by <span class="maker"></span></p>
   <p class="lead">The lanterns are lit and the galleries are full. Take your mark, raise your wand, and say the word.</p>
   <button id="begin">Wake the wand</button>
   <button id="noMic" class="ghost" hidden>Enter without magic</button>
@@ -49,6 +50,7 @@
   <div id="side"><button id="toWand" class="quiet">Wand</button><button id="toWords" class="quiet">Spellbook</button><button id="toRecords" class="quiet">Records</button><button id="musicOn" class="quiet"></button></div>
   <span id="myWand" class="sr"></span>
   <p id="micNote" hidden><span id="micText">Without a microphone you can look around, but not cast.</span> <button id="micOn" class="link">Turn it on</button></p>
+  <p id="menuBy">A game by <span class="maker"></span> <button id="toAbout" class="link">About</button></p>
 </section>
 
 <section id="check" class="panel paper book">
@@ -121,6 +123,18 @@
   <footer><button id="recordsDone">Close</button></footer>
 </section>
 
+<section id="about" class="panel paper">
+  <svg class="crest" aria-hidden="true"><use href="#moth"/></svg>
+  <h2>About Wandfall</h2>
+  <p id="aboutBy">Created by <strong class="maker"></strong></p>
+  <p>Wandfall is a wizard duel fought with your own voice. Raise your wand, say the word, and duck before the answer comes back.</p>
+  <p>The hall, its duellists and every spell in the book were made for this game. Your voice never leaves your computer: the wand does all its listening there.</p>
+  <h3>With thanks to</h3>
+  <p>three.js, which draws the hall, and Vosk by Alpha Cephei, which teaches the wand to listen.</p>
+  <p id="rights">© 2026 <span class="maker"></span>. All rights reserved.</p>
+  <footer><button id="aboutDone">Close</button><a id="makerPage" target="_blank" rel="noopener">Find me on GitHub</a></footer>
+</section>
+
 <section id="wand" class="panel paper">
   <h2>Your wand</h2>
   <fieldset><legend>Shaft</legend><div id="w-shaft" class="grid"></div><p id="w-shaft-about" class="about"></p></fieldset>
@@ -149,10 +163,11 @@
   <div id="lesson" class="slip" hidden></div>
   <div id="book" class="slip"><ul id="bookList"></ul></div>
   <div id="keys" class="slip"></div>
+  <div id="signed">Wandfall, by <span class="maker"></span></div>
 </div>
 <div id="reticle"><i></i></div>
 <div id="replayNote">The final spell <em>click to skip</em></div>
-<div id="banner"><b></b></div>
+<div id="banner"><b></b><small>A game by <span class="maker"></span></small></div>
 <div id="cast"><div id="listen"><div id="level"></div></div><div id="status" role="status"></div></div>
 
 <section id="end" class="panel paper card">
@@ -163,6 +178,7 @@
   <p id="endPrize"></p>
   <dl id="tally"></dl>
   <footer><button id="again">Duel again</button><button id="change" class="quiet">Change duel</button><button id="endMenu" class="link">Main menu</button></footer>
+  <p class="by">A game by <span class="maker"></span></p>
 </section>
 </body>
 </html>
