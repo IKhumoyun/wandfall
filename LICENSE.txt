@@ -1,0 +1,10 @@
+Wandfall
+Copyright (c) 2026 IKhumoyun. All rights reserved.
+
+You may play the game at its official address:
+https://ikhumoyun.github.io/wandfall/
+
+You may not copy, change, republish, sell or redistribute the game, its code,
+its art, its text or its characters without written permission.
+
+Parts made by others keep their own licences: see THIRD-PARTY.txt.
