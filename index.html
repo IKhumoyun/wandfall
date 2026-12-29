@@ -6,8 +6,8 @@
 <title>Wandfall</title>
 <link rel="icon" href="data:,">
 <style>html,body{background:#0b0e16}body.loading>:not(#loader){visibility:hidden}#loader{z-index:10;color:#f0e6d2;text-align:center;background:radial-gradient(circle at 50% 46%,#1b2030,#0b0e16 60%);place-content:center;justify-items:center;font-family:Iowan Old Style,Palatino,Palatino Linotype,Book Antiqua,Georgia,serif;transition:opacity .7s,visibility .7s;display:grid;position:fixed;inset:0}body:not(.loading) #loader{opacity:0;visibility:hidden;pointer-events:none}#loader strong{font-size:clamp(48px,7vw,92px);font-weight:500;line-height:1.1}#loader i{background:#ffd58a;border-radius:50%;width:12px;height:12px;margin:30px 0 26px;animation:1.5s ease-in-out infinite alternate kindle;box-shadow:0 0 18px 5px #e2ab52,0 0 60px 18px #e2ab5259}#loader p{color:#b9ad98;max-width:30em;margin:0;padding:0 24px;font-size:18px;line-height:1.5}#loader.failed i{opacity:.25;animation:none}@keyframes kindle{0%{opacity:.45;transform:scale(.55)}to{opacity:1;transform:scale(1.25)}}@media (prefers-reduced-motion:reduce){#loader i{animation:none}}</style>
-  <script type="module" crossorigin src="./assets/index-BANFVDvV.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BTg42A9w.css">
+  <script type="module" crossorigin src="./assets/index-CgIEPtH6.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-D-w7Cjpl.css">
 </head>
 <body data-screen="title" class="loading">
 <div id="loader" role="status"><strong>Wandfall</strong><i></i><p id="loaderText">Lighting the lanterns</p></div>
@@ -37,9 +37,22 @@
 
 <div id="waking" hidden><p><b id="wakeWhat"></b><span id="wakeShare"></span></p><div id="wakeBar" role="progressbar" aria-labelledby="wakeWhat" aria-valuemin="0" aria-valuemax="100"><i></i></div><p id="wakeMore" role="status"></p><button id="wakeRetry" hidden>Try again</button></div>
 
+<section id="sign" class="panel paper">
+  <h2>The hall’s book</h2>
+  <p id="signNote" class="about"></p>
+  <form id="signForm" autocomplete="off">
+    <label class="field" for="signName"><b>Your name</b></label><input id="signName" class="ink" maxlength="16" autocomplete="off" spellcheck="false" placeholder="Write it here">
+    <fieldset><legend>You duel as <em id="signAs"></em></legend><div id="signWho" class="faces small"></div></fieldset>
+    <label class="field" for="signCry"><b>When you win, you say</b> <em>if you like</em></label><input id="signCry" class="ink" maxlength="48" autocomplete="off" placeholder="The lanterns know my name.">
+    <footer><button id="signDone">Sign the book</button><button id="signSkip" type="button" class="quiet">Not now</button></footer>
+  </form>
+  <p id="signKept">Kept only in this browser.</p>
+</section>
+
 <section id="menu" class="panel paper">
   <svg class="crest" aria-hidden="true"><use href="#moth"/></svg>
-  <h2>The Duelling Hall</h2>
+  <h2 id="menuTitle">The Duelling Hall</h2>
+  <p id="menuRank"><span id="rankName"></span> <button id="toSign" class="link"></button></p>
   <nav>
     <button id="toLesson" class="entry"><b>First lesson</b><span id="lessonSub"></span></button>
     <button id="toPractice" class="entry"><b>Practice</b><span>No clock and no loser</span></button>
@@ -71,20 +84,26 @@
 </section>
 
 <section id="setup" class="panel paper">
-  <h2 id="setupTitle">Single duel</h2>
-  <nav id="steps">
-    <button data-step="0"><img alt=""><span><small>You</small><b></b></span></button>
-    <button data-step="1"><img alt=""><span><small>Opponent</small><b></b></span></button>
-    <button data-step="2"><img alt=""><span><small>Place</small><b></b></span></button>
+  <p id="setupKind"></p>
+  <h2 id="setupTitle"></h2>
+  <nav id="steps" aria-label="Steps">
+    <button><i></i><span><small>You</small><b></b></span></button>
+    <button><i></i><span><small>Opponent</small><b></b></span></button>
+    <button><i></i><span><small>Place</small><b></b></span></button>
+    <button><i></i><span><small>Barriers</small><b></b></span></button>
   </nav>
   <div class="pane" data-pane="0"><fieldset><legend class="sr">You</legend><div id="pick0" class="faces"></div></fieldset><p id="about0" class="about"></p>
     <fieldset><legend>Robe <em id="robeNote"></em></legend><div id="robes" class="swatches"></div></fieldset></div>
-  <div class="pane" data-pane="1"><fieldset><legend class="sr">Opponent</legend><div id="pick1" class="faces"></div></fieldset><p id="about1" class="about"></p></div>
-  <div class="pane" data-pane="2">
-    <fieldset><legend class="sr">Place</legend><div id="places" class="views"></div></fieldset><p id="twist" class="about"></p>
-    <fieldset id="levelBox"><legend id="levelOf"></legend><div id="levels" class="grid three"></div></fieldset><p id="levelAbout" class="about"></p>
+  <div class="pane" data-pane="1"><fieldset><legend class="sr">Opponent</legend><div id="pick1" class="faces"></div></fieldset><p id="about1" class="about"></p>
+    <fieldset id="levelBox"><legend id="levelOf"></legend><div id="levels" class="grid three"></div></fieldset><p id="levelAbout" class="about"></p></div>
+  <div class="pane" data-pane="2"><fieldset><legend class="sr">Place</legend><div id="places" class="views"></div></fieldset><p id="twist" class="about"></p></div>
+  <div class="pane" data-pane="3">
+    <fieldset><legend>Barriers between you</legend><div id="coverOn" class="grid two"></div></fieldset>
+    <fieldset class="coverHow"><legend>Which can be broken?</legend><div id="coverBreaks" class="grid three"></div></fieldset>
+    <fieldset class="coverHow"><legend>Which move?</legend><div id="coverMoves" class="grid three"></div></fieldset>
+    <p id="coverNote" class="about"></p>
   </div>
-  <footer><button id="enter">Begin the duel</button><button id="nextStep" class="quiet"></button><button id="setupBack" class="quiet">Back</button></footer>
+  <footer><button id="nextStep"></button><button id="enter">Begin the duel</button><button id="setupBack" class="quiet">Back</button></footer>
 </section>
 
 <section id="cup" class="panel paper">
@@ -159,7 +178,8 @@
 </dialog>
 
 <section id="records" class="panel paper">
-  <h2>Records</h2>
+  <h2 id="recTitle">Records</h2>
+  <p id="recRank"></p>
   <dl id="facts"></dl>
   <div id="recTable"></div>
   <h3>Earned</h3>
@@ -218,7 +238,7 @@
   <div id="endFace"><img alt=""><svg class="seal" aria-hidden="true"><use href="#moth"/></svg></div>
   <h2 id="endTitle"></h2>
   <p id="endText"></p>
-  <p id="endSays"></p>
+  <p id="endCry"></p><p id="endSays"></p>
   <p id="endPrize"></p>
   <ul id="grown"></ul>
   <dl id="tally"></dl>
