@@ -27,6 +27,9 @@ THE SOFTWARE.
 
 2. vosk-browser, and the Vosk small English speech model by Alpha Cephei (Apache License 2.0)
 
+The speech model was changed for this game: its numbers are stored with fewer digits, its files are
+packed differently, and its open-English patterns are in a separate file.
+
 Apache License
 
 Version 2.0, January 2004
