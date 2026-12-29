@@ -6,8 +6,8 @@
 <title>Wandfall</title>
 <link rel="icon" href="data:,">
 <style>html,body{background:#0b0e16}body.loading>:not(#loader){visibility:hidden}#loader{z-index:10;color:#f0e6d2;text-align:center;background:radial-gradient(circle at 50% 46%,#1b2030,#0b0e16 60%);place-content:center;justify-items:center;font-family:Iowan Old Style,Palatino,Palatino Linotype,Book Antiqua,Georgia,serif;transition:opacity .7s,visibility .7s;display:grid;position:fixed;inset:0}body:not(.loading) #loader{opacity:0;visibility:hidden;pointer-events:none}#loader strong{font-size:clamp(48px,7vw,92px);font-weight:500;line-height:1.1}#loader i{background:#ffd58a;border-radius:50%;width:12px;height:12px;margin:30px 0 26px;animation:1.5s ease-in-out infinite alternate kindle;box-shadow:0 0 18px 5px #e2ab52,0 0 60px 18px #e2ab5259}#loader p{color:#b9ad98;max-width:30em;margin:0;padding:0 24px;font-size:18px;line-height:1.5}#loader.failed i{opacity:.25;animation:none}@keyframes kindle{0%{opacity:.45;transform:scale(.55)}to{opacity:1;transform:scale(1.25)}}@media (prefers-reduced-motion:reduce){#loader i{animation:none}}</style>
-  <script type="module" crossorigin src="./assets/index-BTNslciw.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CK44EaGj.css">
+  <script type="module" crossorigin src="./assets/index-BANFVDvV.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BTg42A9w.css">
 </head>
 <body data-screen="title" class="loading">
 <div id="loader" role="status"><strong>Wandfall</strong><i></i><p id="loaderText">Lighting the lanterns</p></div>
@@ -42,8 +42,9 @@
   <h2>The Duelling Hall</h2>
   <nav>
     <button id="toLesson" class="entry"><b>First lesson</b><span id="lessonSub"></span></button>
-    <button id="toPractice" class="entry"><b>Practice</b><span>No clock, and an opponent who does what you ask</span></button>
+    <button id="toPractice" class="entry"><b>Practice</b><span>No clock and no loser</span></button>
     <button id="toCup" class="entry"><b>Tournament</b><span id="cupSub"></span></button>
+    <button id="toNight" class="entry"><b>Endless night</b><span id="nightSub"></span></button>
     <button id="toSetup" class="entry"><b>Single duel</b><span id="duelSub"></span></button>
     <button id="toDaily" class="entry"><b>Today’s challenge</b><span id="dailySub"></span></button>
     <button id="toFriend" class="entry"><b>Duel a friend</b><span>Two computers, one hall</span></button>
@@ -58,7 +59,7 @@
   <header><h2>Spellbook</h2><p id="bookHow"></p></header>
   <div id="checkList"></div>
   <div id="comboList" hidden></div>
-  <footer><button id="bookDone">Close the book</button><button id="bookTurn" class="quiet">Combos</button><button id="toTune" class="quiet">Tune to my voice</button><div id="heard"><span id="heardText"></span><div class="meter"><div id="micLevel"></div></div></div></footer>
+  <footer><button id="bookDone">Close the book</button><button id="bookTurn" class="quiet">Voice and combos</button><button id="toTune" class="quiet">Tune to my voice</button><div id="heard"><span id="heardText"></span><div class="meter"><div id="micLevel"></div></div></div></footer>
 </section>
 
 <section id="tune" class="panel paper card">
@@ -88,11 +89,44 @@
 
 <section id="cup" class="panel paper">
   <h2 id="cupTitle">Tournament</h2>
-  <p id="cupNote" class="about"></p>
+  <p class="about"><span id="cupNote"></span> <button id="toLore" class="link">The story so far</button></p>
   <fieldset id="cupWho"><legend class="sr">Your duelist</legend><div id="cupPick" class="faces small"></div></fieldset>
   <ol id="ladder"></ol>
   <div id="cupNext"><img id="cupFace" alt=""><div><h3 id="cupName"></h3><p id="cupSays"></p><p id="cupFoe" class="about"></p></div></div>
   <footer><button id="cupGo"></button><button id="cupWand" class="quiet">Your wand</button><button id="cupLeave" class="quiet">Back</button><button id="cupReset" class="link">Start over</button></footer>
+</section>
+
+<section id="night" class="panel paper">
+  <h2 id="nightTitle">Endless night</h2>
+  <p id="nightNote" class="about"></p>
+  <fieldset id="nightWho"><legend class="sr">Your duelist</legend><div id="nightPick" class="faces small"></div></fieldset>
+  <div id="nightLife"><b>Health</b><div><i></i></div><span></span></div>
+  <div id="offers"></div>
+  <p id="gathered" class="about"></p>
+  <div id="nightNext"><img alt=""><div><h3></h3><p class="about"></p></div></div>
+  <footer><button id="nightGo"></button><button id="nightBack" class="quiet">Back</button><button id="nightDrop" class="link">Give up this night</button></footer>
+</section>
+
+<section id="lore" class="panel paper">
+  <h2>The dying lanterns</h2>
+  <p id="loreNote" class="about"></p>
+  <ul id="loreList"></ul>
+  <footer><button id="loreDone">Close</button><button id="loreAgain" class="quiet">See the ending again</button></footer>
+</section>
+
+<section id="story" class="panel" aria-live="polite">
+  <div class="paper"><img id="storyFace" alt=""><div><b id="storyName"></b><p id="storyText"></p></div>
+    <footer><button id="storyNext">Continue</button><button id="storyLight" class="link"></button><button id="storySkip" class="link">Skip</button></footer></div>
+</section>
+
+<section id="credits" class="panel">
+  <h2>Wandfall</h2>
+  <p>A game by</p><strong class="maker"></strong>
+  <p>Champion of the hall</p><strong id="credChamp"></strong><p id="credHow"></p>
+  <p>The duelists</p><span id="credCast"></span>
+  <p>With thanks to</p><span>three.js, and Vosk by Alpha Cephei</span>
+  <p id="credYou">And to you, for saying the words out loud.</p>
+  <button id="credDone">Back to the hall</button>
 </section>
 
 <section id="daily" class="panel paper">
@@ -114,6 +148,15 @@
   <div id="friendWait" hidden><p class="about">Your code</p><p id="roomShown"></p><p id="friendWaiting">Waiting for your friend…</p></div>
   <footer><button id="friendBack" class="quiet">Back</button></footer>
 </section>
+
+<dialog id="donate" class="paper" aria-labelledby="donateTitle">
+  <svg class="crest" aria-hidden="true"><use href="#moth"/></svg>
+  <h2 id="donateTitle">Help open this hall</h2>
+  <p>Duels between friends are built, but they are not open yet. Two computers need a server to carry every move and spell between them, and that server costs money for as long as people play.</p>
+  <p>Wandfall is free and made by one person. Donations will pay for the server, and once they cover it, friend duels will open for everyone.</p>
+  <p id="donateSoon">For now, donations are open only in Uzbekistan. Other countries will follow.</p>
+  <footer><a id="donateGo" target="_blank" rel="noopener" hidden>Donate</a><button id="donateClose" class="quiet">Maybe later</button></footer>
+</dialog>
 
 <section id="records" class="panel paper">
   <h2>Records</h2>
@@ -177,6 +220,7 @@
   <p id="endText"></p>
   <p id="endSays"></p>
   <p id="endPrize"></p>
+  <ul id="grown"></ul>
   <dl id="tally"></dl>
   <footer><button id="again">Duel again</button><button id="change" class="quiet">Change duel</button><button id="endMenu" class="link">Main menu</button></footer>
   <p class="by">A game by <span class="maker"></span></p>
