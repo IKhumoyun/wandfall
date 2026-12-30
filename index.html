@@ -6,8 +6,8 @@
 <title>Wandfall</title>
 <link rel="icon" href="data:,">
 <style>html,body{background:#0b0e16}body.loading>:not(#loader){visibility:hidden}#loader{z-index:10;color:#f0e6d2;text-align:center;background:radial-gradient(circle at 50% 46%,#1b2030,#0b0e16 60%);place-content:center;justify-items:center;font-family:Iowan Old Style,Palatino,Palatino Linotype,Book Antiqua,Georgia,serif;transition:opacity .7s,visibility .7s;display:grid;position:fixed;inset:0}body:not(.loading) #loader{opacity:0;visibility:hidden;pointer-events:none}#loader strong{font-size:clamp(48px,7vw,92px);font-weight:500;line-height:1.1}#loader i{background:#ffd58a;border-radius:50%;width:12px;height:12px;margin:30px 0 26px;animation:1.5s ease-in-out infinite alternate kindle;box-shadow:0 0 18px 5px #e2ab52,0 0 60px 18px #e2ab5259}#loader p{color:#b9ad98;max-width:30em;margin:0;padding:0 24px;font-size:18px;line-height:1.5}#loader.failed i{opacity:.25;animation:none}@keyframes kindle{0%{opacity:.45;transform:scale(.55)}to{opacity:1;transform:scale(1.25)}}@media (prefers-reduced-motion:reduce){#loader i{animation:none}}</style>
-  <script type="module" crossorigin src="./assets/index-CgIEPtH6.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-D-w7Cjpl.css">
+  <script type="module" crossorigin src="./assets/index-B9MTJ2h0.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-3wf3DCnK.css">
 </head>
 <body data-screen="title" class="loading">
 <div id="loader" role="status"><strong>Wandfall</strong><i></i><p id="loaderText">Lighting the lanterns</p></div>
@@ -31,6 +31,7 @@
   <p class="by">A game by <span class="maker"></span></p>
   <p class="lead">The lanterns are lit and the galleries are full. Take your mark, raise your wand, and say the word.</p>
   <button id="begin">Wake the wand</button>
+  <button id="skipFirst" class="ghost" hidden>I know the way</button>
   <button id="noMic" class="ghost" hidden>Enter without magic</button>
   <p id="loadNote">Spells are spoken aloud, so the game needs your microphone. Your voice is processed on this computer and is not sent anywhere.</p>
 </section>
@@ -192,7 +193,7 @@
   <h2>About Wandfall</h2>
   <p id="aboutBy">Created by <strong class="maker"></strong></p>
   <p>Wandfall is a wizard duel fought with your own voice. Raise your wand, say the word, and duck before the answer comes back.</p>
-  <p>The hall, its duellists and every spell in the book were made for this game. Your voice never leaves your computer: the wand does all its listening there.</p>
+  <p>The hall, its duellists and every spell in the book were made for this game. Your voice never leaves your computer: the wand does all its listening there. Visits to this page are counted with GoatCounter, without cookies.</p>
   <h3>With thanks to</h3>
   <p>three.js, which draws the hall, and Vosk by Alpha Cephei, which teaches the wand to listen.</p>
   <p id="rights">© 2026 <span class="maker"></span>. All rights reserved.</p>
@@ -240,10 +241,17 @@
   <p id="endText"></p>
   <p id="endCry"></p><p id="endSays"></p>
   <p id="endPrize"></p>
-  <ul id="grown"></ul>
   <dl id="tally"></dl>
+  <div id="endBest">
+    <dl id="bests"></dl>
+    <ul id="grown"></ul>
+  </div>
+  <div id="endAll" hidden><table><thead><tr><th id="allYou" scope="col"></th><th scope="col">Damage by spell</th><th id="allFoe" scope="col"></th></tr></thead><tbody id="allRows"></tbody></table></div>
+  <button id="endTurn" class="link"></button>
   <footer><button id="again">Duel again</button><button id="change" class="quiet">Change duel</button><button id="endMenu" class="link">Main menu</button></footer>
   <p class="by">A game by <span class="maker"></span></p>
 </section>
+<!-- Visit counter. It skips local addresses by itself, so playing on this computer is not counted. -->
+<script data-goatcounter="https://wandfall.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
