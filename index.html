@@ -2,18 +2,20 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Wandfall</title>
 <link rel="icon" href="data:,">
 <style>html,body{background:#0b0e16}body.loading>:not(#loader){visibility:hidden}#loader{z-index:10;color:#f0e6d2;text-align:center;background:radial-gradient(circle at 50% 46%,#1b2030,#0b0e16 60%);place-content:center;justify-items:center;font-family:Iowan Old Style,Palatino,Palatino Linotype,Book Antiqua,Georgia,serif;transition:opacity .7s,visibility .7s;display:grid;position:fixed;inset:0}body:not(.loading) #loader{opacity:0;visibility:hidden;pointer-events:none}#loader strong{font-size:clamp(48px,7vw,92px);font-weight:500;line-height:1.1}#loader i{background:#ffd58a;border-radius:50%;width:12px;height:12px;margin:30px 0 26px;animation:1.5s ease-in-out infinite alternate kindle;box-shadow:0 0 18px 5px #e2ab52,0 0 60px 18px #e2ab5259}#loader p{color:#b9ad98;max-width:30em;margin:0;padding:0 24px;font-size:18px;line-height:1.5}#loader.failed i{opacity:.25;animation:none}@keyframes kindle{0%{opacity:.45;transform:scale(.55)}to{opacity:1;transform:scale(1.25)}}@media (prefers-reduced-motion:reduce){#loader i{animation:none}}</style>
-  <script type="module" crossorigin src="./assets/index-B61xiNCZ.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-C8AzwUjX.css">
+  <script type="module" crossorigin src="./assets/index-C673ISfV.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CR2hdpqI.css">
 </head>
 <body data-screen="title" class="loading">
 <div id="loader" role="status"><strong>Wandfall</strong><i></i><p id="loaderText">Lighting the lanterns</p></div>
 <script>
   // If the game cannot start, say so instead of loading forever.
-  addEventListener('error', function () {
+  addEventListener('error', function (e) {
+    var from = e.target && (e.target.src || e.target.href);
+    if (from && from.indexOf(location.origin) !== 0) return; // a blocked visit counter is not the game's trouble
     if (!document.body.classList.contains('loading')) return;
     document.getElementById('loader').className = 'failed';
     document.getElementById('loaderText').textContent = 'The game could not start. Reload the page, and if that does not help, try an up-to-date Chrome with graphics acceleration turned on.';
@@ -230,6 +232,12 @@
   <div id="keys" class="slip"></div>
   <div id="signed">Wandfall, by <span class="maker"></span></div>
 </div>
+<div id="pad"><div id="zone"></div><div id="stick"><i></i></div>
+  <button id="tJump" aria-label="Jump"><svg viewBox="0 0 24 24"><path d="M5 14l7-7 7 7M5 20l7-7 7 7"/></svg></button>
+  <button id="tDuck" aria-label="Duck"><svg viewBox="0 0 24 24"><path d="M5 5l7 7 7-7M5 18h14"/></svg></button>
+  <button id="tPause" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button></div>
+<div id="mark"></div>
+<div id="turn" role="status"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.6h2"/></svg><b>Turn your phone sideways</b><p>The duel waits for you. If the picture does not turn, switch off your phone’s rotation lock.</p></div>
 <div id="reticle"><i></i></div>
 <div id="replayNote">The final spell <em>click to skip</em></div>
 <div id="banner"><b></b><small>A game by <span class="maker"></span></small></div>
